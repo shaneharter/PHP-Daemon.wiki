@@ -80,7 +80,7 @@ When a Call Struct is encoded to be sent to the background worker, a 2-step proc
 
 The hand-off of work is complete when the worker process reads the message off the queue and then reads the serialized call struct from the referenced address. 
 
-###Background Worker Processes
+### Background Worker Processes
 
 The background worker processes themselves are little daemon applications. They are forked by the Mediator using the underlying Core_Daemon Task API. The Mediator, which implements the Core_ITask interface, passes itself to the `task()` method. If you're familiar with the [Task API](Task-API) you'll know that after forking into this new background process, the `Core_Worker_Mediator::setup()` method will be called, then the `start()` method. 
 
