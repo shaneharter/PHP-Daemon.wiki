@@ -18,7 +18,7 @@
 
 ## Worker API Internals Up Close
 
-###Forking Strategies
+### Forking Strategies
 
 During daemon startup, by the time the `Core_Daemon::init()` method is called, it has all the information needed to initialize the workers you defined in your `setup_workers()` method: Number of processes, the daemon's loop interval, etc. 
 
@@ -41,7 +41,7 @@ sophisticated and possibly more numerous in future releases. As of 2.0, one of 3
      * Worker Method Call:  Processes are forked as-needed to maintain the max number of available workers
   ```
 
-###The Call Struct
+### The Call Struct
 
 When you call a worker method, the Mediator intercepts the call and serializes it into a simple stdClass-based call struct. It contains the method being called, any arguments passed, information about the current state, what time it was called, and eventually the return value. 
 
@@ -56,10 +56,10 @@ The Call Struct is a state machine. Available States:
     const TIMEOUT = 10;
 ```
 
-The lifecycle of a method call is fairly straightforward and can be described with a flow chart. Until I come back and create one, I'll describe it here:
+The life cycle of a method call is fairly straightforward and can be described with a flow chart. Until I come back and create one, I'll describe it here:
 
 1. Any calls to a worker are intercepted by the Mediators __invoke or __call methods. A call struct is created. 
-1. The call struct is passed to the `call()` method. This will encode the struct as a message for the backrground process and cache a copy of the struct locally. 
+1. The call struct is passed to the `call()` method. This will encode the struct as a message for the background process and cache a copy of the struct locally. 
 1. In the background worker process, it receives a new call message. It will decode the message, read-in any arguments, and perform a method call. When the call is complete, return values will be serialized into the call struct and sent back on the "wire" to the Mediator. 
 1. If the Mediator receives a "complete" ack, it will save the updated call struct and pass it to your onReturn callback. 
 1. If no complete ack is received before the timeout specified for that worker, the Mediator will enforce the timeout: The worker process will be killed, the local copy of the call struct will be updated with the timeout status, and it will be passed to you onTimeout callback 
@@ -67,7 +67,7 @@ The lifecycle of a method call is fairly straightforward and can be described wi
 
 After work is complete and all of your specified callbacks have been called, the struct will be marked for garbage collection by the mediator. The next time the mediator garbage collector runs, it will remove the arguments and return values (which are potential memory hogs) and keep the trimmed-back call struct in memory. 
 
-###Inter-Process Communication
+### Inter-Process Communication
 
 A design goal of the Worker API has been to allow you to call worker methods transparently as if you were calling actual methods in that same process. Obviously worker methods will return instantly without a result, but aside from the asynchronous nature, we wanted worker calls to appear familiar and transparent and easily understandable. 
 
@@ -76,7 +76,7 @@ Behind the scenes, this is made possible by the inter-process communication (IPC
 When a Call Struct is encoded to be sent to the background worker, a 2-step process is initiated behind the scenes: 
 
 1. The call struct is serialized and written to shared memory. The ID of the call struct is used as the memory address. 
-1. After we confirm the struct was written to memory, we write a message on a queue unique to this worker pool. The message has several relevent details: the ID of the call struct, the status, the status timestamp. 
+1. After we confirm the struct was written to memory, we write a message on a queue unique to this worker pool. The message has several relevant details: the ID of the call struct, the status, the status timestamp. 
 
 The hand-off of work is complete when the worker process reads the message off the queue and then reads the serialized call struct from the referenced address. 
 
@@ -90,7 +90,7 @@ After a preset interval the event loop will exit and the worker process will be 
 
 ## A More Modular Future
 
-On the roadmap for an upcoming point release is to create an underlying storage class, giving you the ability to swap-out the storage mechanism used during IPC. Using the SystemV SHM storage API has revealed weaknesses during development that weren't anticipated during the feature design. The problems reveal themselves as periodic corruption and performance issues when multi-megabyte values are being passed as args or retuned from the worker. 
+On the roadmap for an upcoming point release is to create an underlying storage class, giving you the ability to swap-out the storage mechanism used during IPC. Using the SystemV SHM storage API has revealed weaknesses during development that weren't anticipated during the feature design. The problems reveal themselves as periodic corruption and performance issues when multi-megabyte values are being passed as args or returned from the worker. 
 
 The current outline calls for several storage drivers to be created that can be selected automatically by the daemon or specified by the developer. This could include Memcached, Redis, and perhaps just listening on a socket for serialized call data. 
 
