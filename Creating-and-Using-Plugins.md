@@ -60,11 +60,11 @@ The Core_Daemon API includes a plugin loader to make it very easy to begin using
 
   An example of using two INI files in the same plugin:
   ```
-$this->plugin('credentials', new Core_Plugins_Ini());
-$this->plugin('settings', new Core_Plugins_Ini());
-$this->credentials->filename = '~/prod/credentials.ini';
-$this->settings->filename = BASE_PATH . '/MyDaemon/settings.ini';
-echo $this->credentials['mysql']['user']; // Echo the 'user' key in the 'mysql' section
+  $this->plugin('credentials', new Core_Plugins_Ini());
+  $this->plugin('settings', new Core_Plugins_Ini());
+  $this->credentials->filename = '~/prod/credentials.ini';
+  $this->settings->filename = BASE_PATH . '/MyDaemon/settings.ini';
+  echo $this->credentials['mysql']['user']; // Echo the 'user' key in the 'mysql' section
   ```
 * It's important to understand that plugins and workers are both created as public instance variables (properties) so aliases must be unique among plugins and workers and cannot overwrite any existing properties in either `Core_Daemon` or your application class.
 
