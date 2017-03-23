@@ -29,7 +29,7 @@ The plugin setup method is called before worker or daemon setup routines to ensu
 
 Plugin teardown is called during application shutdown. It's important to use the teardown method and not a conventional `__destruct()` method in your plugin class. During restarts the daemon may run teardowns on all of it's objects to free resources, but wait in a standby-like state for any background workers to finish. It's important for all resources to be freed during this state. 
 
-###Using Plugins
+### Using Plugins
 The Core_Daemon API includes a plugin loader to make it very easy to begin using a plugin. 
 
 * When using a plugin, it's important that you add a `setup_plugins()` method to your daemon class. Loading plugins elsewhere is not idiomatic and could cause unexpected problems. 
