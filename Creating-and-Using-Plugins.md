@@ -58,7 +58,7 @@ The Core_Daemon API includes a plugin loader to make it very easy to begin using
   
 * The second, longer-form, however, is useful if you want to load 2 instances of the `ini` plugin. You'll need to supply unique aliases for each instance of the plugin.
 
-  An example of using two INI files in the same plugin: 
+  An example of using two INI files in the same plugin:
   ```
 $this->plugin('credentials', new Core_Plugins_Ini());
 $this->plugin('settings', new Core_Plugins_Ini());
