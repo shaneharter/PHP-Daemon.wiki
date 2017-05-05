@@ -11,7 +11,7 @@ Plugins provide 2 advantages over just using some random class:
 1. Most importantly, code in plugins is special. They are loaded early in the [startup order](https://github.com/shaneharter/PHP-Daemon/wiki/Daemon-Startup-Order-Explained), are automatically garbage-collected by the daemon, and are automatically removed in child processes like forks and workers. 
 
 ### Creating Plugins
-Creating plugins really is as simple as implementing the `Core_IPluginInterface`. We'll go through each method in the order they'll be called in a plugin's lifecycle.
+Creating plugins really is as simple as implementing the `Core_IPlugin` Interface. We'll go through each method in the order they'll be called in a plugin's lifecycle.
 
 * **`__construct()`**
 
