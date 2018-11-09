@@ -36,7 +36,7 @@ The `Core_Daemon` base class is abstract: You will need to implement a few prote
 
         protected $install_instructions = array (
                       'Create /var/log/mydaemon directory with 0755 with write access for the application',
-                      'Setup sendmail'
+                      'Setup sendmail',
                       'Update config.ini with production database credentials'
                   );
 
